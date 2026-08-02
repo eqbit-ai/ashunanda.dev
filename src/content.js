@@ -76,7 +76,7 @@ export const timeline = [
     year: "'24",
     title: 'The AI shift',
     body: 'Chatbots, AI agents, RAG pipelines, vector search and voice agents. OpenAI and Claude APIs became as routine to me as a database call.',
-    handle: '@openai',
+    handle: '@AI',
     ago: '2 years ago',
     tag: 'AI',
   },
