@@ -61,14 +61,15 @@ edits required for copy, projects, services, FAQ, stack or contact details.
 | `stackGroups`, `marquee` | Tech stack grid and scrolling marquees |
 | `faqs` | FAQ accordion |
 
-### Before you publish — three things to set
+### Before you publish — two things still to set
 
 1. **Prices.** `services` in `content.js` ships with placeholder numbers
    (`$1,200/mo`, `$2,500`). Replace with your real rates.
-2. **Project count.** `stats` claims `25+ Projects shipped`. Set it to your real number.
-   (`7+ Years of experience` is accurate from Jan 2019.)
-3. **Booking link.** `profile.callHref` currently opens an email draft. Swap in your
+2. **Booking link.** `profile.callHref` currently opens an email draft. Swap in your
    Cal.com or Calendly URL.
+
+Already set: `stats` reads `10+ Projects shipped` and `7+ Years of experience`
+(accurate from Jan 2019).
 
 ### Adding real project screenshots
 

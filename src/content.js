@@ -25,7 +25,7 @@ export const profile = {
 export const heroHeadline = 'Full Stack Products, Powered by AI.'
 
 export const stats = [
-  { value: '25+', label: 'Projects\nshipped' },
+  { value: '10+', label: 'Projects\nshipped' },
   { value: '7+', label: 'Years of\nexperience' },
 ]
 
