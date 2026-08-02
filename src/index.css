@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bone: #efeae4;
+  --color-bone-2: #f8f5f1;
+  --color-bone-3: #e1d9d1;
+  --color-ink: #101010;
+  --color-ink-60: #10101099;
+  --color-accent: #dd2d4a;
+  --color-accent-dim: #c62540;
+  /* Text/icons drawn ON the accent. White clears AA (4.6:1) on #dd2d4a;
+     the old near-black only manages 4.2:1 and reads muddy. */
+  --color-on-accent: #ffffff;
+  /* Accent as *text* over the dark sections — #dd2d4a on #0d0d0d is too
+     close to pass, so lift it. */
+  --color-accent-soft: #ff5d76;
+  --color-night: #0d0d0d;
+  --color-night-2: #161616;
+
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --nav-w: 0px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* NB: no overflow-x here. A clip/hidden on <body> makes Chrome stop
+       painting everything below a ScrollTrigger position:fixed pin.
+       Each section that can overflow clips itself instead. */
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #10101033;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10101066;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .display-tight {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 0.82;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 99px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    padding: 0.34rem 0.8rem;
+  }
+
+  /* NB: deliberately no backdrop-filter. These panels sit on flat colour,
+     so the blur bought nothing visually — and Chrome skips painting
+     backdrop-filter elements entirely inside a ScrollTrigger-pinned
+     (position: fixed) subtree, which made the whole rail vanish. */
+  .card-soft {
+    background: color-mix(in srgb, #fbfaf5 62%, transparent);
+    border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 18px 40px -28px rgba(20, 18, 10, 0.5);
+  }
+
+  .card-solid {
+    background: #e6e3d7;
+    border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.95rem 1.6rem;
+    transition:
+      transform 0.45s var(--ease-out-expo),
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.4s ease;
+    will-change: transform;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-accent {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: 0 10px 30px -14px rgba(180, 30, 55, 0.85);
+  }
+  .btn-accent:hover {
+    background: var(--color-accent-dim);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+  .btn-ghost:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  /* section padding */
+  .shell {
+    padding-inline: clamp(1.15rem, 4vw, 3.5rem);
+  }
+}
+
+@layer utilities {
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Reveal primitives (GSAP toggles these) */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
