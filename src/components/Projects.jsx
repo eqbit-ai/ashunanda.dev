@@ -5,11 +5,15 @@ import { ArrowUpRight } from '../lib/icons'
 import ProjectArt from './ProjectArt'
 
 function Card({ p }) {
+  /* Cards without a public URL (client work behind a password, internal
+     mobile apps) render as a plain block instead of a dead link. */
+  const live = Boolean(p.href)
+  const Tag = live ? 'a' : 'div'
+  const linkProps = live ? { href: p.href, target: '_blank', rel: 'noreferrer' } : {}
+
   return (
-    <a
-      href={p.href}
-      target="_blank"
-      rel="noreferrer"
+    <Tag
+      {...linkProps}
       className="pj-card group relative block h-[62svh] w-[78vw] shrink-0 snap-center overflow-hidden rounded-[1.6rem] bg-night-2 sm:h-[64svh] sm:w-[46vw] lg:h-[58svh] lg:w-[30vw] xl:w-[25rem]"
     >
       <ProjectArt theme={p.theme} device={p.device} image={p.image} />
@@ -46,13 +50,15 @@ function Card({ p }) {
           <p className="mt-2 max-w-[34ch] text-[0.68rem] leading-snug text-white/45">{p.note}</p>
         )}
 
-        <span className="absolute bottom-5 right-5 grid h-10 w-10 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:rotate-45 sm:bottom-6 sm:right-6">
-          <ArrowUpRight className="h-4.5 w-4.5" strokeWidth={2.6} />
-        </span>
+        {live && (
+          <span className="absolute bottom-5 right-5 grid h-10 w-10 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:rotate-45 sm:bottom-6 sm:right-6">
+            <ArrowUpRight className="h-4.5 w-4.5" strokeWidth={2.6} />
+          </span>
+        )}
       </div>
 
       <span className="pointer-events-none absolute inset-0 rounded-[1.6rem] ring-1 ring-inset ring-white/10 transition-all duration-500 group-hover:ring-accent/60" />
-    </a>
+    </Tag>
   )
 }
 
@@ -174,8 +180,8 @@ export default function Projects() {
               </div>
               <p className="pj-intro-fade col-span-12 max-w-[42ch] text-[0.95rem] leading-relaxed text-white/55 lg:col-span-4">
                 Over seven years I&rsquo;ve helped businesses turn ideas into products that
-                look sharp and hold up under real users. Here is some of that work — every
-                card is a live link.
+                look sharp and hold up under real users. Here is some of that work — most
+                cards open the live build.
               </p>
             </div>
           </div>

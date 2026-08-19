@@ -10,3 +10,4 @@ dist-ssr
 
 # local machine-specific tool settings
 .claude/settings.local.json
+.vercel
